@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Household Budget Planner</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #74ABE2, #5563DE);
+  padding: 20px;
+  color: white;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+}
+
+.table-box {
+  background: white;
+  color: black;
+  padding: 15px;
+  border-radius: 12px;
+  width: 70%;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.total-box {
+  background: #FFD700;
+  padding: 20px;
+  border-radius: 12px;
+  width: 30%;
+  height: fit-content;
+  text-align: center;
+  color: black;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #5563DE;
+  color: white;
+  padding: 8px;
+}
+
+td {
+  padding: 6px;
+  border-bottom: 1px solid #ddd;
+}
+
+input {
+  width: 100%;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+input:focus {
+  outline: none;
+  border-color: #5563DE;
+}
+
+.total-amount {
+  font-size: 28px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏠 Household Budget Planner</h1>
+
+<div class="container">
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Item Name</th>
+          <th>Cost</th>
+        </tr>
+      </thead>
+      <tbody id="itemList"></tbody>
+    </table>
+  </div>
+
+  <div class="total-box">
+    💰 Total Cost
+    <div class="total-amount" id="total">0</div>
+  </div>
+
+</div>
+
+<script>
+const itemList = document.getElementById("itemList");
+const totalDisplay = document.getElementById("total");
+
+// Create 50 rows
+for (let i = 1; i <= 50; i++) {
+  let row = document.createElement("tr");
+
+  row.innerHTML = `
+    <td>${i}</td>
+    <td><input type="text" placeholder="Item name"></td>
+    <td><input type="number" class="price" placeholder="0"></td>
+  `;
+
+  itemList.appendChild(row);
+}
+
+// Update total in real time
+document.addEventListener("input", updateTotal);
+
+function updateTotal() {
+  let prices = document.querySelectorAll(".price");
+  let total = 0;
+
+  prices.forEach(price => {
+    total += Number(price.value) || 0;
+  });
+
+  totalDisplay.textContent = total.toLocaleString();
+}
+</script>
+
+</body>
+</html>
